@@ -1,0 +1,7 @@
+## Scenario
+## 1. First 10–15 Minutes: Evidence Gathering
+## 2. Separating Failure Hypotheses
+## 3. Owners and Information Needed
+## 4. Triggers for Rollback, Traffic Shift, or Continued Investigation
+## 5. Preserving Evidence While Restoring Service
+## 6. Preventive Improvement
