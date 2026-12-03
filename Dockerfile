@@ -11,7 +11,7 @@ COPY app/requirements.txt .
 RUN pip install --prefix=/install -r requirements.txt
 
 COPY app/ /build/app/
-RUN PYTHONPATH=/build pytest -q /build/app/test_main.py
+RUN PYTHONPATH=/build python -m unittest discover -s /build/app -p "test_*.py" -v
 
 
 # Stage 2: Minimal runtime stage

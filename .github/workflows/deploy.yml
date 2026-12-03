@@ -1,0 +1,78 @@
+name: Build and Promote Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback_image:
+        description: "Optional prior verified image tag or digest to roll back to"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-cloudrun-platform
+  cancel-in-progress: false
+
+jobs:
+  resolve-artifact:
+    runs-on: ubuntu-latest
+    outputs:
+      image_ref: ${{ steps.set_ref.outputs.image_ref }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Resolve immutable artifact reference
+        id: set_ref
+        run: |
+          if [ -n "${{ inputs.rollback_image }}" ]; then
+            echo "image_ref=${{ inputs.rollback_image }}" >> "$GITHUB_OUTPUT"
+          else
+            # Replace with Artifact Registry digest output after push in live GCP setup
+            echo "image_ref=REGION-docker.pkg.dev/PROJECT_ID/REPO/cloudrun-demo@${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-dev:
+    needs: resolve-artifact
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Authenticate to GCP via Workload Identity Federation (placeholder)
+        uses: google-github-actions/auth@65bab72e68a94519b5466c9bc2559276038c4e6f # v2.1.6
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_DEV }}
+          service_account: ${{ vars.GCP_DEPLOY_SA_DEV }}
+
+      - name: Plan and apply dev (placeholder for live GCP credentials)
+        env:
+          IMAGE_REF: ${{ needs.resolve-artifact.outputs.image_ref }}
+        run: |
+          echo "Would plan and apply infra/envs/dev with image: $IMAGE_REF"
+
+  deploy-prod:
+    needs: [resolve-artifact, deploy-dev]
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Authenticate to GCP via Workload Identity Federation (placeholder)
+        uses: google-github-actions/auth@65bab72e68a94519b5466c9bc2559276038c4e6f # v2.1.6
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_PROD }}
+          service_account: ${{ vars.GCP_DEPLOY_SA_PROD }}
+
+      - name: Plan and apply prod (placeholder for live GCP credentials)
+        env:
+          IMAGE_REF: ${{ needs.resolve-artifact.outputs.image_ref }}
+        run: |
+          echo "Would plan and apply infra/envs/prod with promoted image: $IMAGE_REF"

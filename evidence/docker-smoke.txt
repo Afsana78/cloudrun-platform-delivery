@@ -1,0 +1,19 @@
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Thu, 03 Dec 2026 17:22:51 GMT
+Content-Type: application/json
+Content-Length: 16
+
+{"status": "ok"}HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Thu, 03 Dec 2026 17:22:51 GMT
+Content-Type: application/json
+Content-Length: 19
+
+{"status": "ready"}HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Thu, 03 Dec 2026 17:22:52 GMT
+Content-Type: application/json
+Content-Length: 26
+
+{"version": "0.1.0-local"}
