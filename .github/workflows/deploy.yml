@@ -46,7 +46,8 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Authenticate to GCP via Workload Identity Federation (placeholder)
-        uses: google-github-actions/auth@65bab72e68a94519b5466c9bc2559276038c4e6f # v2.1.6
+        if: ${{ vars.GCP_WIF_PROVIDER_DEV != '' && vars.GCP_DEPLOY_SA_DEV != '' }}
+        uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_DEV }}
           service_account: ${{ vars.GCP_DEPLOY_SA_DEV }}
@@ -66,7 +67,8 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Authenticate to GCP via Workload Identity Federation (placeholder)
-        uses: google-github-actions/auth@65bab72e68a94519b5466c9bc2559276038c4e6f # v2.1.6
+        if: ${{ vars.GCP_WIF_PROVIDER_PROD != '' && vars.GCP_DEPLOY_SA_PROD != '' }}
+        uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_PROD }}
           service_account: ${{ vars.GCP_DEPLOY_SA_PROD }}
