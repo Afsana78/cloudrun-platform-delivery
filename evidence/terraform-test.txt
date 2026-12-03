@@ -1,0 +1,7 @@
+tests\cloud_run.tftest.hcl... [37min progress[0m
+[0m  run "dev_defaults_and_non_secret_config"... [32mpass[0m[0m
+  run "prod_high_scale_and_lb_ingress"... [32mpass[0m[0m
+tests\cloud_run.tftest.hcl... [37mtearing down[0m
+[0mtests\cloud_run.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.

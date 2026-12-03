@@ -1,0 +1,4 @@
+{"level": "info", "message": "\"GET /health HTTP/1.1\" 200 -"}
+{"level": "info", "message": "\"GET /ready HTTP/1.1\" 200 -"}
+{"level": "info", "message": "\"GET /version HTTP/1.1\" 200 -"}
+{"level": "info", "message": "\"GET /missing HTTP/1.1\" 404 -"}
